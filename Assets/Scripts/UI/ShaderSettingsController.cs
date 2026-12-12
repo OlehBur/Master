@@ -40,10 +40,6 @@ public class ShaderSettingsController : MonoBehaviour, ISettingsWndService {
         _shaderPassService = shaderPassService;
     }
 
-    //public void OnOpenTerrainWnd() => OpenSubWndHandle(ShaderType.Terrain);
-    //public void OnOpenOceanWnd() => OpenSubWndHandle(ShaderType.Ocean);
-    //public void OnOpenSpaceWnd() => OpenSubWndHandle(ShaderType.Space);
-
     public void OnResetShader() =>
         _shaderPropService.ResetPropertiesToDefault(_shaderPassService.CurrentShader);
 

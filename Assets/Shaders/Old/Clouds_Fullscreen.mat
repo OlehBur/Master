@@ -25,22 +25,22 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _CloudScale: 0.03
+    - _CloudScale: 0.06
     - _Coverage: 1
     - _DensityMultiplier: 1
-    - _LightAbsorption: 417.34
-    - _MaxDistance: 197.4
-    - _MaxHeight: 100
+    - _LightAbsorption: 5.9
+    - _MaxDistance: 375.2
+    - _MaxHeight: 110
     - _MaxSteps: 128
-    - _MinHeight: 70
+    - _MinHeight: 80
     - _SceneShadowStrength: 1
-    - _ShadowBlur: 10
-    - _ShadowSteps: 1
+    - _ShadowBlur: 1.55
+    - _ShadowSteps: 8
     - _WarpStrength: 0
-    - _WeatherScale: 0.0084
+    - _WeatherScale: 0.006
     m_Colors:
-    - _CloudColor: {r: 1, g: 0.97999996, b: 0.95, a: 1}
-    - _CloudShadowColor: {r: 1, g: 1, b: 1, a: 1}
-    - _WindSpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _CloudColor: {r: 1, g: 0.98004353, b: 0.9481132, a: 1}
+    - _CloudShadowColor: {r: 0, g: 0.0019045911, b: 0.254717, a: 1}
+    - _WindSpeed: {r: 1, g: 0, b: 2, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

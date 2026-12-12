@@ -8,10 +8,10 @@
         _MeshShadowColor ("Mesh Shadow Tint Color", Color) = (0.0, 0.0859891, 0.3113208, 1.0)
         _AmbientLightIntensity ("Ambient Light Intensity", Range(0, 1)) = 0.234
         
-        _DepthAllAppear ("Depth All Appear", Range(0, 1)) = 0
-        _DepthPolyColoring ("Depth Poly Coloring", Range(0, 1)) = 0
-        _DepthRaymarchColoring ("Depth Raymarch Coloring", Range(0, 1)) = 0
-        _TerrainShadows ("Terrain Shadows & Shading", Range(0, 1)) = 0
+        _DepthAllAppear ("Depth All Appear", Range(0, 1)) = 1
+        _DepthPolyColoring ("Depth Poly Coloring", Range(0, 1)) = 1
+        _DepthRaymarchColoring ("Depth Raymarch Coloring", Range(0, 1)) = 1
+        _TerrainShadows ("Terrain Shadows & Shading", Range(0, 1)) = 1
 
         [HideInInspector] _Header_Clouds ("---{CLOUDS}---", Float) = 0
         [HideInInspector] _Header_ClMarch ("Clouds March", Float) = 0
@@ -66,6 +66,7 @@
         
         [HideInInspector] _Header_TerColor ("Colors & Palette", Float) = 0
         [Header(Terrain Colors and Palette)]
+        _TerrainHeightMapColor ("Terrain Height Map Color", Range(0, 1)) = 0
         _BaseColor ("Base Rock Color", Color) = (0.3773585, 0.2716676, 0.2118191, 1.0)
         _MidColor ("Dirt / Vegetation Color", Color) = (0.4713457, 0.5943396, 0.0, 1.0)
         _PeakColor ("Snow Peak Color", Color) = (0.8254718, 0.9162264, 1.0, 1.0)
@@ -118,6 +119,7 @@
             float _TerrainShadowStrength;
             float _TerrainShadowSoftness;
             float _TerrainShadowSteps;
+            float _TerrainHeightMapColor;
             float4 _BaseColor;
             float4 _MidColor;
             float4 _PeakColor;
@@ -155,7 +157,7 @@
             };
 
             //with warp 
-            float GetTerrainHeight(float2 p, out float octaveNoise)
+            float GetTerrainHeight(float2 p, out float octaveNoise, out float normColor)
             {
                 float2 warp = float2(
                     Noise3D(float3(p * _MountainScale * 0.6, 0.0)),
@@ -187,7 +189,8 @@
                 //Small brittle noise (flint texture on the surface)
                 float microDetail = Noise3D(float3(p * _DetailNoiseScale, 2.5));
                 h += (microDetail - 0.5) * _DetailNoiseStrength * 0.1;
-            
+                normColor = h;
+                
                 return h * _MountainHeight;
             }
 
@@ -201,7 +204,7 @@
             float GetTerrainHeightSimple(float2 p)
             {
                 float unused;
-                return GetTerrainHeight(p, unused);
+                return GetTerrainHeight(p, unused, unused);
             }
 
             float3 GetTerrainNormal(float3 p)
@@ -218,10 +221,11 @@
             }
 
             
-            bool RaymarchTerrain(float3 ro, float3 rd, float maxDist, float dither, out float3 hitPos, out float hitDist, out float octaveDetails)
+            bool RaymarchTerrain(float3 ro, float3 rd, float maxDist, float dither, out float3 hitPos, out float hitDist, out float octaveDetails, out float normColor)
             {
                 float t = max(dither * 2.0, _ProjectionParams.y); // not closer than near clip plane
                 float tPrev = t;
+                float unused;
                 int steps = (int)_TerrainMaxSteps;
             
                 // Adaptive step size: the steeper the mountains (the higher the _MountainScale value),
@@ -231,7 +235,7 @@
                 for (int i = 0; i < steps; i++)
                 {
                     hitPos = ro + rd * t;
-                    float h = GetTerrainHeight(hitPos.xz, octaveDetails);
+                    float h = GetTerrainHeight(hitPos.xz, octaveDetails, normColor);
                     float diff = hitPos.y - h;
             
                     if (diff < 0.0)
@@ -244,7 +248,7 @@
                         {
                             float tMid = (tMin + tMax) * 0.5;
                             float3 midP = ro + rd * tMid;
-                            float midH = GetTerrainHeight(midP.xz, octaveDetails);
+                            float midH = GetTerrainHeight(midP.xz, octaveDetails, normColor);
             
                             if (midP.y < midH)
                                 tMax = tMid;
@@ -254,7 +258,7 @@
             
                         hitDist = tMax;
                         hitPos = ro + rd * hitDist;
-                        GetTerrainHeight(hitPos.xz, octaveDetails);
+                        //GetTerrainHeight(hitPos.xz, octaveDetails);
                         return true;
                     }
             
@@ -289,7 +293,7 @@
                 for (int i = 0; i < steps; i++)
                 {
                     float3 q = p + lightDir * t;
-                    float diff = q.y - GetTerrainHeight(q.xz, unused); // height of the ray above the terrain
+                    float diff = q.y - GetTerrainHeight(q.xz, unused, unused); // height of the ray above the terrain
                     if (diff < 0.0) return 0.0;                        // the ray hits the mountain
             
                     res = min(res, _TerrainShadowSoftness * diff / t); // half shadow
@@ -441,8 +445,9 @@
 
                 bool hitRaymarchTerrain = false;
                 bool hitRaymarchCloud  = false;
-                float raymarchOnlyDepth = rawDepth;
-                if (RaymarchTerrain(rayOrigin, rayDir, searchDist, dither, hitPos, terrainHitPos, octaveDetails))
+                float raymarchOnlyDepth = rawDepth; 
+                float normColor;
+                if (RaymarchTerrain(rayOrigin, rayDir, searchDist, dither, hitPos, terrainHitPos, octaveDetails, normColor))
                 {
                     float4 hitClip = TransformWorldToHClip(hitPos);
                     if (terrainHitPos < maxSceneDist && hitClip.w > _ProjectionParams.y)
@@ -482,9 +487,14 @@
                         surfaceColor = terrainBaseCol * detailTint * (NdotL * mainLight.color * meshShadowOnTerrain + meshAmbientShadowColor);
                         //surfaceColor = terrainBaseCol * detailTint * (NdotL * mainLight.color + 0.15);
 
-                        //Smooth blending of mountains with horizon/background
+                        //Smooth blending of mountains with horizon/
                         float distFade = smoothstep(_TerrainMaxDistance * 0.7, _TerrainMaxDistance, terrainHitPos);
-                        surfaceColor = lerp(surfaceColor, sceneColor.rgb, distFade);
+                        if(_TerrainHeightMapColor > 0.01){
+                            normColor = saturate(normColor);
+                            surfaceColor = lerp(normColor, sceneColor.rgb, distFade);
+                        }
+                        else
+                            surfaceColor = lerp(surfaceColor, sceneColor.rgb, distFade);
 
                         // calc depth for SV_Depth
                         float4 clipPos = TransformWorldToHClip(hitPos);

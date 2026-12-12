@@ -20,30 +20,30 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties: 
+  m_LockedProperties: _CloudMaxDistance
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
     - _AmbientLightIntensity: 0.234
-    - _CloudMaxDistance: 300
+    - _CloudMaxDistance: 409.6
     - _CloudScale: 0.0497
-    - _CloudSteps: 44.493786
+    - _CloudSteps: 44
     - _CloudWarp: 1.5
     - _Coverage: 1
     - _DebugCloudDepth: 1
     - _DebugCombined: 0
     - _DebugCombinedDepth: 0
     - _DebugRaymarchDepth: 0
-    - _DensityMultiplier: 1
+    - _DensityMultiplier: 0.376
     - _DepthAllAppear: 1
     - _DepthAllColoring: 1
     - _DepthPolyColoring: 1
     - _DepthRaymarchColoring: 1
     - _DepthRaymarchProg: 1
     - _DetailNoiseScale: 2
-    - _DetailNoiseStrength: 0.3314174
+    - _DetailNoiseStrength: 0.255
     - _Dithering: 1
     - _Header_ClLight: 0
     - _Header_ClMarch: 0
@@ -56,33 +56,34 @@ Material:
     - _Header_Terrain: 0
     - _LightAbsorption: 20
     - _MaxHeight: 120
-    - _MinHeight: 70
-    - _MountainHeight: 45
-    - _MountainScale: 0.013598215
-    - _NoiseColorScale: 3.6
+    - _MinHeight: 80
+    - _MountainHeight: 62.5
+    - _MountainScale: 0.0101
+    - _NoiseColorScale: 3.64
     - _SceneShadowStrength: 1
     - _ShadowBlur: 3.4
     - _ShadowSteps: 3
     - _SilverLiningIntensity: 3.56
     - _SilverLiningSpread: 0.816
     - _SnowLine: 85.3
-    - _TerrainMaxDistance: 300
-    - _TerrainMaxSteps: 58.232796
+    - _TerrainHeightMapColor: 0
+    - _TerrainMaxDistance: 347.9
+    - _TerrainMaxSteps: 50
     - _TerrainNoShadow: 0
     - _TerrainShadowSoftness: 15.6
     - _TerrainShadowSteps: 26
     - _TerrainShadowStrength: 1
     - _TerrainShadows: 1
-    - _TerrainWarp: 18.37843
+    - _TerrainWarp: 34
     - _WeatherScale: 0.0076
     m_Colors:
-    - _BaseColor: {r: 0.52654725, g: 0.2262623, b: 0.3350622, a: 1}
-    - _CloudColor: {r: 0.96432453, g: 0.9286486, b: 1, a: 1}
+    - _BaseColor: {r: 0.3773585, g: 0.2716676, b: 0.2118191, a: 1}
+    - _CloudColor: {r: 0.9669811, g: 1, b: 0.9960222, a: 1}
     - _CloudShadowColor: {r: 0, g: 0.1572717, b: 0.4150943, a: 1}
     - _CutoutColor: {r: 0.17299628, g: 1, b: 0, a: 1}
     - _MeshShadowColor: {r: 0, g: 0.0859891, b: 0.3113208, a: 1}
-    - _MidColor: {r: 0.28648072, g: 0.7264866, b: 0.66522557, a: 1}
-    - _PeakColor: {r: 0.93574196, g: 1, b: 1, a: 1}
+    - _MidColor: {r: 0.4713457, g: 0.5943396, b: 0, a: 1}
+    - _PeakColor: {r: 0.8254718, g: 0.9162264, b: 1, a: 1}
     - _WindSpeed: {r: 0.2, g: 0, b: 0.1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

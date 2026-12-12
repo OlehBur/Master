@@ -29,7 +29,7 @@ Material:
     - _CloudDensity: 0.5
     - _CloudMaxDistance: 350
     - _CloudScale: 0.0747
-    - _CloudSteps: 35
+    - _CloudSteps: 15.6
     - _CloudWarp: 15.5
     - _Coverage: 1
     - _DensityMultiplier: 0.477
@@ -52,23 +52,23 @@ Material:
     - _MaxHeight: 90
     - _MinHeight: 65
     - _SceneShadowStrength: 0.581
-    - _SeaChoppy: 5.337
+    - _SeaChoppy: 7.18
     - _SeaColorDepth: 50
     - _SeaFreq: 0.1412
     - _SeaHeight: 0.5
     - _SeaLevel: 25
     - _SeaMaxDistance: 400
-    - _SeaMaxSteps: 80
+    - _SeaMaxSteps: 185
     - _SeaSpeed: 0.76
-    - _SeaTransparency: 0.0151
-    - _SeaWaterFogDensity: 0.015
+    - _SeaTransparency: 0.100592606
+    - _SeaWaterFogDensity: 0.012376323
     - _ShadowBlur: 0.1
     - _ShadowSteps: 2
     - _SilverLiningIntensity: 1.15
     - _SilverLiningSpread: 0.949
-    - _UnderFoamCoverage: 0.339
-    - _UnderFoamIntensity: 1.15
-    - _UnderRefractIndex: 1.33
+    - _UnderFoamCoverage: 0
+    - _UnderFoamIntensity: 0.5646943
+    - _UnderRefractIndex: 2
     - _UnderSnellSize: 10
     - _WaterSpeed: 1
     - _WaveHeight: 0.51
